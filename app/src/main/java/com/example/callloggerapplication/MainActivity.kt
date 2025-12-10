@@ -3,6 +3,7 @@ package com.example.callloggerapplication
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -26,12 +27,17 @@ import com.example.callloggerapplication.utils.CallLoggerApplication
          super.onCreate(savedInstanceState)
 
          // Request permissions on startup
-         val permissions = arrayOf(
+         val permissions = mutableListOf(
              Manifest.permission.READ_PHONE_STATE,
              Manifest.permission.READ_CONTACTS,
              Manifest.permission.READ_CALL_LOG,
-             Manifest.permission.VIBRATE
+             Manifest.permission.VIBRATE,
+             Manifest.permission.PROCESS_OUTGOING_CALLS
          )
+         
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+             permissions.add(Manifest.permission.POST_NOTIFICATIONS)
+         }
 
          val missingPermissions = permissions.filter {
              ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED

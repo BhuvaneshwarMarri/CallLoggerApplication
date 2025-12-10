@@ -34,6 +34,10 @@ class CallLogViewModel(application: Application, private val repository: CallLog
         }
     }
 
+    fun stopVibration() {
+        VibrationUtils.stopVibration(getApplication())
+    }
+
     // Custom ViewModel Factory for dependency injection (needed because we pass the Repository)
     class Factory(private val application: Application, private val repository: CallLogRepository) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
